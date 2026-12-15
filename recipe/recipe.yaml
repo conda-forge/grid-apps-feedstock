@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: "grid-apps"
-  version: "0.1.0"  
+  version: "0.3.0"
   module_name: ${{ name|lower|replace("-", "_") }}
 
 package:
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://github.com/MiraGeoscience/${{ name }}/archive/v${{ version }}.zip
-  sha256: 94c6ab6ecec73254ae0c9ccea343c9fc6182c7701cbefe37e5422d01eec6e26c
+  sha256: 702ef1c0d220040296ce62e8b9a1bd41ea0b8c1152667f50067a02156e504546
 
 build:
   number: 0
@@ -21,7 +21,7 @@ build:
       POETRY_DYNAMIC_VERSIONING_BYPASS: ${{ version }}
     content:
       - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
-    
+
 requirements:
   host:
     - python ${{ python_min }}.*
